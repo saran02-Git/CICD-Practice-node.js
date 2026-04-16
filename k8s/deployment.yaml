@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trend-node-deployment
+  labels:
+    app: trend-node-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: trend-node-app
+  template:
+    metadata:
+      labels:
+        app: trend-node-app
+    spec:
+      containers:
+        - name: trend-node
+          image: saran0702/trend-node-app:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
